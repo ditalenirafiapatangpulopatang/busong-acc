@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BUSONGINTHESKY</title>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+<style>
+body {
+  margin: 0;
+  font-family: sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #000000, #1a1a1a, #2b2b2b);
+}
+.card {
+  background: #0d0d0d;
+  padding: 25px;
+  border-radius: 18px;
+  width: 360px;
+  box-shadow:
+    0 0 10px rgba(102,126,234,.4),
+    0 0 30px rgba(102,126,234,.25),
+    inset 0 0 10px rgba(255,255,255,.05);
+}
+@keyframes glow {
+  0%, 100% {
+    text-shadow:
+      0 0 6px rgba(0, 71, 171, 0.6),
+      0 0 10px rgba(165, 0, 68, 0.5),
+      0 0 18px rgba(0, 71, 171, 0.4);
+  }
+  50% {
+    text-shadow:
+      0 0 18px rgba(0, 71, 171, 1),
+      0 0 22px rgba(165, 0, 68, 0.9),
+      0 0 28px rgba(0, 71, 171, 0.7);
+  }
+}
+.card h2 {
+  display: flex;
+  color: #cfd8dc;
+  justify-content: center;
+  align-items: center;
+  text-shadow: 0 0 10px rgba(0,0,0,0.4);
+  animation: glow 1.8s ease-in-out infinite;
+}
+button {
+  width: 100%; padding:10px; border:none; border-radius:8px;
+  background:#667eea; color:#fff; font-size:14px; cursor:pointer;
+  transition:.2s;
+}
+button:hover { background:#556cd6; }
+.small-btn { margin-top:8px; background:#43cea2; }
+.small-btn:hover { background:#36b38d; }
+input { width:100%; padding:10px; margin-top:6px; border-radius:8px; border:1px solid #ccc; }
+#result,#demo { text-align:center; font-weight:bold; margin-top:10px; }
+.password-display {
+  text-align: center;
+  font-weight: bold;
+  font-size: 16px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #f9f9f9;
+  margin-bottom: 8px;
+  user-select: all;
+}
+button {
+  width: 100%;
+  padding:10px;
+  border:none;
+  border-radius:8px;
+  background:#667eea;
+  color:#fff;
+  font-size:14px;
+  cursor:pointer;
+  transition: transform 0.1s ease, background 0.2s ease;
+}
+
+/* Hover effect */
+button:hover {
+  background:#556cd6;
+  transform: scale(1.05); /* sedikit membesar saat hover */
+}
+
+/* Click / active effect */
+button:active {
+  transform: scale(0.95); /* mengecil saat ditekan */
+  background:#4455aa;
+}
+
+/* tombol kecil khusus */
+.small-btn {
+  margin-top:8px;
+  background:#43cea2;
+}
+.small-btn:hover {
+  background:#36b38d;
+  transform: scale(1.05);
+}
+.small-btn:active {
+  transform: scale(0.95);
+  background:#2ea383;
+}
+.password-display {
+  text-align: center;         /* teks center */
+  font-weight: bold;
+  font-size: 16px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #f9f9f9;
+  margin-bottom: 8px;
+  user-select: all;
+  width: 100%;
+  box-sizing: border-box;     /* biar padding nggak nambah lebar */
+}
+#result {
+  color: #f5f5f5 !important;
+  font-weight: bold;
+  font-size: 20px;
+  margin-top: 10px;
+  text-align: center;
+}
+.section {
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 12px;
+  border-radius: 12px;
+  margin-top: 12px;
+  background: rgba(255,255,255,0.05);
+}
+body::after {
+  content: "AREA 21";
+  position: fixed;
+  bottom: 10px;  /* Bisa diganti top/right/left */
+  right: 10px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.1); /* transparan */
+  pointer-events: none;  /* supaya nggak ganggu klik */
+  z-index: 9999;
+  font-weight: bold;
+  user-select: none;  /* supaya nggak bisa disorot */
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h2>💙❤️Visca Barça💙❤️</h2>
+
+  <!-- Nama -->
+  <div class="section">
+    <button onclick="generateName()">🎲 Generate Name</button>
+    <div id="result"></div>
+    <button class="small-btn" onclick="copyName()">📋 Copy Name</button>
+  </div>
+
+  <!-- Password -->
+  <div class="section">
+  <input type="text" id="customPassword" class="password-display" placeholder="Masukkan password di sini">
+  <button class="small-btn" onclick="copyPassword()">📋 Copy Password</button>
+</div>
+
+  <!-- Nomor -->
+  <div class="section">
+  <select id="provider" class="password-display" onchange="generateNumber()">
+    <option value="indosat">Indosat</option>
+    <option value="telkomsel">Telkomsel</option>
+    <option value="xl">XL / Axis</option>
+    <option value="tri">Tri (3)</option>
+  </select>
+
+  <input type="text" id="phoneNumber" class="password-display" placeholder="+62xxxxxxxxxx" readonly>
+
+  <button onclick="generateNumber()">📞 Generate Number</button>
+  <button class="small-btn" onclick="copyNumber()">📋 Copy Number</button>
+</div>
+</div>
+
+<script>
+// ===== DATA =====
+const name1 = [
+"liam","noah","oliver","elijah","william","james","benjamin","lucas","henry","alexander",
+"mason","michael","ethan","daniel","jacob","logan","jackson","levi","sebastian","mateo",
+"jack","owen","theodore","aiden","samuel","joseph","john","david","charlie","logan",
+"caleb","ryan","isaac","gabriel","anthony","jaxon","leo","lincoln","christopher","joshua",
+"andrew","theo","ryder","kyle","nathan","adam","hunter","carter","ezra","jeremiah",
+"hudson","camden","wyatt","colton","brayden","grayson","jeremy","blake","micah","ashton",
+"axel","dominick","brody","jace","jasper","dawson","roman","jonah","vincent","weston",
+"michelle","ethan","silas","kai","declan","maxwell","ryan","ezekiel","brandon","evan",
+"nolan","jesse","jesse","colin","brady","tyler","paul","mark","george","matthew",
+"anthony","nicholas","aaron","zachary","patrick","cameron","trevor","logan","hunter","ryan",
+"gabriel","caleb","chase","cooper","colton","caden","carson","damian","dante","emmett",
+"felix","finley","gavin","grayson","harrison","hudson","isaiah","jacoby","jordan","julian",
+"kai","kingston","leonardo","liam","luke","maddox","malachi","miles","nathaniel","nicholas"
+];
+const name2 = [
+"smith","johnson","williams","brown","jones","garcia","miller","davis","rodriguez","martinez",
+"hernandez","lopez","gonzalez","wilson","anderson","thomas","taylor","moore","jackson","martin",
+"lee","perez","thompson","white","harris","sanchez","clark","ramirez","lewis","robinson",
+"walker","young","allen","king","wright","scott","torres","nguyen","hill","flores",
+"green","adams","nelson","baker","hall","rivera","campbell","mitchell","carter","roberts",
+"gomez","phillips","evans","turner","diaz","parker","cruz","edwards","collins","reyes",
+"stewart","morris","morales","murphy","cook","rogers","gutierrez","ortiz","morgan","cooper",
+"peterson","bailey","reed","kelly","howard","ramos","kim","cox","ward","richardson",
+"watson","brooks","chavez","wood","james","bennett","gray","mendoza","ruiz","hughes",
+"price","alvarez","castillo","sanders","patel","myers","long","ross","foster","jimenez",
+"powell","sullivan","russell","ortega","jenkins","gutierrez","peters","reed","henry","burns",
+"fox","rice","stone","diaz","bryant","hayes","boyd","hamilton","garrett","shaw"
+];
+
+// ===== UTILITY =====
+function capitalize(text){ return text.charAt(0).toUpperCase() + text.slice(1); }
+function getRandomInt(min,max){ return Math.floor(Math.random()*(max-min))+min; }
+function getRndInteger(){ return "+62817"+Math.floor(Math.random()*28888000+61111000); }
+
+// ===== GENERATE =====
+function generateName(){
+  const first = name1[getRandomInt(0,name1.length)];
+  const last = name2[getRandomInt(0,name2.length)];
+  document.getElementById("result").innerText = capitalize(first)+" "+capitalize(last);
+}
+
+function generateNumber(){
+  const provider = document.getElementById("provider").value;
+
+  const prefixes = {
+    indosat: ["814","815","816","855","856","857","858"],
+    telkomsel: ["811","812","813","821","822","823","851","852","853"],
+    xl: ["817","818","819","859","877","878"],
+    tri: ["895","896","897","898","899"]
+  };
+
+  const prefixList = prefixes[provider];
+  const prefix = prefixList[Math.floor(Math.random() * prefixList.length)];
+  const number = Math.floor(1000000 + Math.random() * 9000000);
+
+  document.getElementById("phoneNumber").value = "+62" + prefix + number;
+}
+
+// ===== COPY FUNCTIONS =====
+function showMiniToast(message, icon="success"){
+  Swal.fire({
+    toast:true,
+    position:'top-end',
+    icon:icon,
+    title:message,
+    showConfirmButton:false,
+    timer:800,
+    timerProgressBar:true,
+    background:'#fff',
+    color:'#333',
+    width:220,
+    padding:'8px'
+  });
+}
+
+function copyName(){
+  const text = document.getElementById("result").innerText;
+  if(!text) return showMiniToast("Nama belum digenerate!", "warning");
+  navigator.clipboard.writeText(text).then(()=>showMiniToast("Nama dicopy!","success"));
+}
+
+function copyPassword(){
+  const text = document.getElementById("customPassword").value;
+  if(!text) return showMiniToast("Password kosong!", "warning");
+  navigator.clipboard.writeText(text).then(()=>showMiniToast("Password dicopy!","success"));
+}
+
+function copyNumber(){
+  const number = document.getElementById("phoneNumber").value;
+  if(!number) return showMiniToast("Nomor belum digenerate!", "warning");
+  navigator.clipboard.writeText(number)
+    .then(()=>showMiniToast("Nomor dicopy!","success"));
+}
+
+</script>
+</body>
+</html>
